@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Token gaya dari docs/SPEC.md bagian 2. */
+@theme {
+  --color-bg: #050403;
+  --color-ink: #f7f3ea;
+  --color-dim: #b9b0a0;
+  --color-line: #2b2620;
+  --color-panel: #100d0a;
+  --color-gold: #dc9638;
+  --color-gold-light: #f5c469;
+
+  --ease-move: cubic-bezier(0.6, 0, 0.2, 1);
+
+  /* Sampai 700 px memakai tampilan HP, mulai 701 px tampilan desktop. */
+  --breakpoint-*: initial;
+  --breakpoint-desktop: 701px;
+}
+
+/* Nama font dibuat oleh next/font di src/app/layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px; /* tinggi navbar */
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+/* Lebar isi halaman dan jarak tepinya. */
+@utility page-width {
+  margin-inline: auto;
+  max-width: 1240px;
+  padding-inline: max(16px, 4vw);
+}
+
+@utility section-title {
+  font-size: clamp(38px, 6.4vw, 84px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/*
+ * Nama dan jabatan di hero. Disembunyikan sejak awal supaya tidak berkedip sebelum
+ * ledakan, lalu diambil alih BlackHole.tsx. Kalau JavaScript gagal atau terlalu lama,
+ * teksnya muncul sendiri setelah 5 detik. Tanpa JavaScript, teksnya langsung tampil.
+ */
+@utility intro-text {
+  @media (scripting: enabled) {
+    animation: show-text 0.4s 5s both;
+  }
+}
+
+@keyframes show-text {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
