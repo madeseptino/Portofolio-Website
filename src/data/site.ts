@@ -167,7 +167,7 @@ export const experiences: Experience[] = [
   {
     kind: "work",
     title: "Freelance Fullstack Web Developer",
-    place: "Elite Muda Basketball Academy",
+    place: "Elitemuda Basketball Academy",
     start: "Sep 2026",
     end: null,
     description:
